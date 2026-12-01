@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, ArrowLeft, ArrowRight, Crown, Eye, EyeOff, Loader2, Lock, Mail, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
 import { demoLogin, login, type AuthResult } from "@/lib/auth";
@@ -34,7 +33,6 @@ function validate(email: string, password: string): FieldErrors {
 }
 
 export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -53,8 +51,8 @@ export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
       setLoadingAs(null);
       return;
     }
-    router.replace(getRedirectTarget());
-    router.refresh();
+    // Full navigation: the server sees the new cookie, and the dashboard opens at the top.
+    window.location.assign(getRedirectTarget());
   }
 
   function onSubmit(e: FormEvent) {
