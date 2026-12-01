@@ -6,13 +6,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
-import { demoAccounts, type DemoAccount } from "@/data/accounts";
-import { login } from "@/lib/auth";
+import { demoLogin, login, type AuthResult } from "@/lib/auth";
+import type { Role } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 type FieldErrors = { email?: string; password?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const demoOptions: { role: Role; label: string; title: string; access: string }[] = [
+  { role: "admin", label: "Admin", title: "Brand Owner", access: "Full access" },
+  { role: "user", label: "Member", title: "Store Manager", access: "Limited access" },
+];
 
 /** Only allow redirects back into the dashboard. */
 function getRedirectTarget() {
@@ -28,7 +33,7 @@ function validate(email: string, password: string): FieldErrors {
   return errors;
 }
 
-export function LoginForm() {
+export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,14 +44,10 @@ export function LoginForm() {
 
   const loading = loadingAs !== null;
 
-  async function signIn(emailValue: string, passwordValue: string, source: string) {
-    const errors = validate(emailValue, passwordValue);
-    setFieldErrors(errors);
+  async function finish(source: string, attempt: () => Promise<AuthResult>) {
     setFormError("");
-    if (Object.keys(errors).length > 0) return;
-
     setLoadingAs(source);
-    const result = await login(emailValue, passwordValue);
+    const result = await attempt();
     if (!result.ok) {
       setFormError(result.error);
       setLoadingAs(null);
@@ -58,13 +59,15 @@ export function LoginForm() {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    void signIn(email, password, "form");
+    const errors = validate(email, password);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+    void finish("form", () => login(email, password));
   }
 
-  function signInWithDemo(account: DemoAccount) {
-    setEmail(account.email);
-    setPassword(account.password);
-    void signIn(account.email, account.password, account.id);
+  function signInAs(role: Role) {
+    setFieldErrors({});
+    void finish(role, () => demoLogin(role));
   }
 
   return (
@@ -136,7 +139,7 @@ export function LoginForm() {
             <input type="checkbox" defaultChecked className="size-4 rounded accent-blush-500" />
             Remember me
           </label>
-          <span className="text-plum-400" title="Demo mode — use one of the accounts below">
+          <span className="text-plum-400" title="Ask your Glowdesk admin to reset it">
             Forgot password?
           </span>
         </div>
@@ -154,53 +157,55 @@ export function LoginForm() {
         </Button>
       </form>
 
-      {/* Demo accounts */}
-      <div className="mt-10">
-        <div className="flex items-center gap-3 text-xs font-medium tracking-wider text-plum-400 uppercase">
-          <span className="h-px flex-1 bg-plum-100" />
-          One-click demo accounts
-          <span className="h-px flex-1 bg-plum-100" />
-        </div>
+      {demoEnabled && (
+        <div className="mt-10">
+          <div className="flex items-center gap-3 text-xs font-medium tracking-wider text-plum-400 uppercase">
+            <span className="h-px flex-1 bg-plum-100" />
+            One-click demo
+            <span className="h-px flex-1 bg-plum-100" />
+          </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {demoAccounts.map((account) => {
-            const isAdmin = account.role === "admin";
-            const Icon = isAdmin ? Crown : UserRound;
-            return (
-              <button
-                key={account.id}
-                type="button"
-                onClick={() => signInWithDemo(account)}
-                disabled={loading}
-                className={cn(
-                  "group flex cursor-pointer flex-col justify-start rounded-2xl border bg-ivory p-4 text-left transition-all duration-300",
-                  "hover:-translate-y-0.5 hover:shadow-card disabled:pointer-events-none disabled:opacity-60",
-                  isAdmin ? "border-blush-200 hover:border-blush-300" : "border-plum-100 hover:border-plum-300",
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={cn(
-                      "grid size-9 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110",
-                      isAdmin ? "bg-blush-100 text-blush-600" : "bg-plum-100 text-plum-600",
-                    )}
-                  >
-                    {loadingAs === account.id ? <Loader2 className="size-4 animate-spin" /> : <Icon className="size-4" />}
-                  </span>
-                  <ArrowRight className="size-4 text-plum-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-plum-600" />
-                </div>
-                <p className="mt-3 text-sm font-semibold text-plum-900">{isAdmin ? "Admin" : "Member"}</p>
-                <p className="text-xs text-plum-500">{account.title} · {isAdmin ? "Full access" : "Limited access"}</p>
-                <p className="mt-2 font-mono text-[11px] leading-relaxed text-plum-400">
-                  {account.email}
-                  <br />
-                  {account.password}
-                </p>
-              </button>
-            );
-          })}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {demoOptions.map((option) => {
+              const isAdmin = option.role === "admin";
+              const Icon = isAdmin ? Crown : UserRound;
+              return (
+                <button
+                  key={option.role}
+                  type="button"
+                  onClick={() => signInAs(option.role)}
+                  disabled={loading}
+                  className={cn(
+                    "group flex cursor-pointer flex-col justify-start rounded-2xl border bg-ivory p-4 text-left transition-all duration-300",
+                    "hover:-translate-y-0.5 hover:shadow-card disabled:pointer-events-none disabled:opacity-60",
+                    isAdmin ? "border-blush-200 hover:border-blush-300" : "border-plum-100 hover:border-plum-300",
+                  )}
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span
+                      className={cn(
+                        "grid size-9 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110",
+                        isAdmin ? "bg-blush-100 text-blush-600" : "bg-plum-100 text-plum-600",
+                      )}
+                    >
+                      {loadingAs === option.role ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <Icon className="size-4" />
+                      )}
+                    </span>
+                    <ArrowRight className="size-4 text-plum-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-plum-600" />
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-plum-900">Continue as {option.label}</p>
+                  <p className="text-xs text-plum-500">
+                    {option.title} · {option.access}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

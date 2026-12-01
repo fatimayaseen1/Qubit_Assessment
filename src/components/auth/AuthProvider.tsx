@@ -1,40 +1,55 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { logout as clearSession, readSessionCookie, setSession, subscribeSession } from "@/lib/auth";
-import { decodeSession, type Session } from "@/lib/session";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { fetchSession, logout as logoutRequest, updateSession, type AuthResult, type User } from "@/lib/auth";
 
 type AuthContextValue = {
-  /** `null` before hydration or when signed out. */
-  user: Session | null;
+  /** `null` while loading or when signed out. */
+  user: User | null;
+  loading: boolean;
   isAdmin: boolean;
-  updateUser: (patch: Partial<Omit<Session, "id" | "role">>) => void;
-  logout: () => void;
+  updateUser: (patch: { name?: string; email?: string }) => Promise<AuthResult>;
+  logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const raw = useSyncExternalStore(subscribeSession, readSessionCookie, () => null);
-  const user = useMemo(() => decodeSession(raw), [raw]);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const updateUser = useCallback<AuthContextValue["updateUser"]>(
-    (patch) => {
-      if (user) setSession({ ...user, ...patch });
-    },
-    [user],
-  );
-
-  const logout = useCallback(() => {
-    clearSession();
-    router.replace("/login");
+  useEffect(() => {
+    let cancelled = false;
+    fetchSession().then((result) => {
+      if (cancelled) return;
+      if (result.ok) setUser(result.user);
+      else router.replace("/login");
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
+  const updateUser = useCallback(async (patch: { name?: string; email?: string }) => {
+    const result = await updateSession(patch);
+    if (result.ok) setUser(result.user);
+    return result;
+  }, []);
+
+  const logout = useCallback(async () => {
+    await logoutRequest();
+    setUser(null);
+    // Full reload: Next keeps visited pages' client state alive (cacheComponents),
+    // so a hard navigation guarantees no signed-in state survives logout.
+    window.location.replace("/login");
+  }, []);
+
   const value = useMemo(
-    () => ({ user, isAdmin: user?.role === "admin", updateUser, logout }),
-    [user, updateUser, logout],
+    () => ({ user, loading, isAdmin: user?.role === "admin", updateUser, logout }),
+    [user, loading, updateUser, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

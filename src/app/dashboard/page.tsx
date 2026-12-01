@@ -26,7 +26,7 @@ export default function DashboardPage() {
             </Badge>
           </>
         )}
-        <Button variant="outline" className="mt-8 w-full" onClick={logout}>
+        <Button variant="outline" className="mt-8 w-full" onClick={() => void logout()}>
           <LogOut className="size-4" /> Log out
         </Button>
       </Card>

@@ -1,15 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { decodeSession, isAdminOnly, SESSION_COOKIE } from "@/lib/session";
+import { isAdminOnly, SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 
 /**
- * Optimistic route protection for the mock auth:
- * - /dashboard/* requires a session, otherwise → /login?from=…
+ * Route protection, using the signed session cookie:
+ * - /dashboard/* requires a valid session, otherwise → /login?from=…
  * - admin-only routes send members back to /dashboard
  * - signed-in visitors skip /login
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const session = decodeSession(request.cookies.get(SESSION_COOKIE)?.value);
+  const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value, process.env.SESSION_SECRET);
 
   if (pathname.startsWith("/dashboard")) {
     if (!session) {

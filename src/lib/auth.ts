@@ -1,55 +1,51 @@
-import { demoAccounts } from "@/data/accounts";
-import { encodeSession, SESSION_COOKIE, SESSION_MAX_AGE, type Session } from "@/lib/session";
+import type { Role } from "@/lib/session";
 
-/** Browser-only auth helpers for the mock login. */
+/**
+ * Browser-side auth client. Credentials are checked by /api/auth/* on the
+ * server against values in .env — nothing secret lives in the client bundle.
+ */
 
-const SESSION_EVENT = "glowdesk:session";
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  title: string;
+};
 
-export type LoginResult = { ok: true; session: Session } | { ok: false; error: string };
+export type AuthResult = { ok: true; user: User } | { ok: false; error: string };
 
-/** Fake network latency so loading states are visible. */
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-export async function login(email: string, password: string): Promise<LoginResult> {
-  await wait(700);
-  const account = demoAccounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
-
-  if (!account || account.password !== password) {
-    return { ok: false, error: "That email and password don't match. Try a demo account below." };
+async function request(path: string, init?: RequestInit): Promise<AuthResult> {
+  try {
+    const res = await fetch(path, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init?.headers },
+      credentials: "same-origin",
+    });
+    const data = (await res.json().catch(() => ({}))) as { user?: User; error?: string };
+    if (!res.ok || !data.user) return { ok: false, error: data.error ?? "Something went wrong. Please try again." };
+    return { ok: true, user: data.user };
+  } catch {
+    return { ok: false, error: "Network error. Check your connection and try again." };
   }
-
-  const session: Session = {
-    id: account.id,
-    name: account.name,
-    email: account.email,
-    role: account.role,
-    title: account.title,
-  };
-  setSession(session);
-  return { ok: true, session };
 }
 
-export function setSession(session: Session) {
-  document.cookie = `${SESSION_COOKIE}=${encodeSession(session)}; Path=/; Max-Age=${SESSION_MAX_AGE}; SameSite=Lax`;
-  window.dispatchEvent(new Event(SESSION_EVENT));
+export function login(email: string, password: string) {
+  return request("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
 }
 
-export function logout() {
-  document.cookie = `${SESSION_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
-  window.dispatchEvent(new Event(SESSION_EVENT));
+export function demoLogin(role: Role) {
+  return request("/api/auth/login", { method: "POST", body: JSON.stringify({ demo: role }) });
 }
 
-/** Raw cookie value (a stable string, safe for useSyncExternalStore). */
-export function readSessionCookie(): string | null {
-  const match = document.cookie.split("; ").find((c) => c.startsWith(`${SESSION_COOKIE}=`));
-  return match ? match.slice(SESSION_COOKIE.length + 1) : null;
+export function fetchSession() {
+  return request("/api/auth/session");
 }
 
-export function subscribeSession(callback: () => void) {
-  window.addEventListener(SESSION_EVENT, callback);
-  window.addEventListener("focus", callback);
-  return () => {
-    window.removeEventListener(SESSION_EVENT, callback);
-    window.removeEventListener("focus", callback);
-  };
+export function updateSession(patch: { name?: string; email?: string }) {
+  return request("/api/auth/session", { method: "PATCH", body: JSON.stringify(patch) });
+}
+
+export async function logout() {
+  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
 }
