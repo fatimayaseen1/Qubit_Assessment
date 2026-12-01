@@ -5,3 +5,5 @@ export { Container } from "./Container";
 export { Logo, LogoMark } from "./Logo";
 export { SectionHeading } from "./SectionHeading";
 export { Input } from "./Input";
+export { Avatar, initials } from "./Avatar";
+export { ToastProvider, useToast } from "./Toast";
