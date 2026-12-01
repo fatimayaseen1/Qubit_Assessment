@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Glowdesk design tokens ───────────────────────── */
+@theme {
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* Base surfaces */
+  --color-cream: #fbf7f4;
+  --color-ivory: #fffdfb;
+
+  /* Blush — primary brand accent */
+  --color-blush-50: #fdf3f4;
+  --color-blush-100: #fbe4e7;
+  --color-blush-200: #f7cad1;
+  --color-blush-300: #f0a3b0;
+  --color-blush-400: #e57388;
+  --color-blush-500: #d64d69;
+  --color-blush-600: #be3354;
+  --color-blush-700: #9f2645;
+  --color-blush-800: #85223e;
+  --color-blush-900: #721f3a;
+
+  /* Plum — ink & dark surfaces */
+  --color-plum-50: #f8f4f8;
+  --color-plum-100: #efe6ef;
+  --color-plum-200: #dcc9db;
+  --color-plum-300: #c1a0bf;
+  --color-plum-400: #9f719c;
+  --color-plum-500: #7f517c;
+  --color-plum-600: #673f63;
+  --color-plum-700: #533250;
+  --color-plum-800: #3d2440;
+  --color-plum-900: #2a1730;
+  --color-plum-950: #1a0d1e;
+
+  /* Champagne — premium highlight */
+  --color-champagne-100: #f6ecdc;
+  --color-champagne-300: #e3c99d;
+  --color-champagne-500: #c9a46a;
+  --color-champagne-700: #8f6f3c;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 2px rgb(42 23 48 / 0.04), 0 8px 24px -8px rgb(42 23 48 / 0.12);
+  --shadow-glow: 0 10px 40px -10px rgb(214 77 105 / 0.45);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 20px 50px -20px rgb(42 23 48 / 0.25);
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-plum-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-blush-200 text-plum-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blush-500;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility text-gradient {
+  background-image: linear-gradient(120deg, var(--color-blush-600), var(--color-plum-600) 55%, var(--color-champagne-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grain {
+  background-image: radial-gradient(rgb(42 23 48 / 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility glass {
+  background-color: rgb(255 253 251 / 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
