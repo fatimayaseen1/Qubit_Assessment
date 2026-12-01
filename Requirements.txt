@@ -1,0 +1,51 @@
+*Technical Assessment* (Deadline tomorrow 12PM)
+
+You are required to complete the following two tasks:
+
+*Task 1: SaaS Product Landing Page*
+
+Required sections:
+- Modern Navbar with logo and navigation.
+- Hero section with heading, description and CTA.
+- Product preview/dashboard mockup.
+- Features section with icons.
+- How It Works section.
+- Three pricing plans.
+- Testimonials.
+- FAQ section.
+- Footer.
+
+*Design Requirements:*
+- Modern and professional UI/UX.
+- Consistent typography and color scheme.
+- Smooth animations and hover effects.
+- Fully responsive design.
+- Creative and original layout (avoid copying templates).
+
+*Task 2: Admin Dashboard*
+
+Required features:
+- Dashboard overview.
+- Statistics cards.
+- Revenue analytics chart.
+- User management table.
+- Search and filters.
+- Add/Edit/Delete users.
+- Profile and settings page.
+- Sidebar navigation.
+- Fully responsive layout.
+
+*Technical Requirements:*
+- React.js / Next.js
+- Tailwind CSS
+- Clean and reusable components.
+- Mock API or dummy data where needed.
+- Proper functionality and code structure.
+
+*Submission:*
+- GitHub repository link.
+- Live deployment link.
+
+
+Good luck
+Thanks
