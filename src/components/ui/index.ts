@@ -7,3 +7,5 @@ export { SectionHeading } from "./SectionHeading";
 export { Input } from "./Input";
 export { Avatar, initials } from "./Avatar";
 export { ToastProvider, useToast } from "./Toast";
+export { Modal } from "./Modal";
+export { Select } from "./Select";
