@@ -4,3 +4,4 @@ export { Card, CardDescription, CardHeader, CardTitle } from "./Card";
 export { Container } from "./Container";
 export { Logo, LogoMark } from "./Logo";
 export { SectionHeading } from "./SectionHeading";
+export { Input } from "./Input";
