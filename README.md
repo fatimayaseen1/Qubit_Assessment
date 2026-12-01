@@ -39,7 +39,7 @@ This repository contains both parts of the technical assessment in a single Next
   - A **revenue chart** comparing this period with the last, with a hover tooltip, a legend and a table view. Admins can export it as CSV.
   - Sales by channel, recent orders and top shades.
 - **User management** (admin only).
-  - Search, plus filters for role, status and store.
+  - Search, plus filters for status and store.
   - Sortable columns and pagination.
   - **Add, edit and delete** in accessible dialogs, with validation (including duplicate emails).
   - Bulk delete, and a card layout on mobile.

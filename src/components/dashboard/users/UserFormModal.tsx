@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { Select } from "@/components/ui/Select";
-import { stores, userRoles, userStatuses, type ManagedUser } from "@/data/users";
+import { stores, userStatuses, type ManagedUser } from "@/data/users";
 import type { MutationResult, UserInput } from "@/hooks/useUsers";
-import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<keyof UserInput, string>>;
 
@@ -27,7 +26,7 @@ function validate(values: UserInput): Errors {
   return errors;
 }
 
-const emptyUser: UserInput = { name: "", email: "", role: "member", status: "invited", store: "" };
+const emptyUser: UserInput = { name: "", email: "", status: "invited", store: "" };
 
 function UserForm({
   user,
@@ -39,7 +38,7 @@ function UserForm({
   onSavingChange: (saving: boolean) => void;
 }) {
   const [values, setValues] = useState<UserInput>(() =>
-    user ? { name: user.name, email: user.email, role: user.role, status: user.status, store: user.store } : emptyUser,
+    user ? { name: user.name, email: user.email, status: user.status, store: user.store } : emptyUser,
   );
   const [errors, setErrors] = useState<Errors>({});
 
@@ -81,37 +80,6 @@ function UserForm({
         error={errors.email}
         autoComplete="off"
       />
-
-      <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-plum-800">Role</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {userRoles.map((role) => {
-            const checked = values.role === role.value;
-            return (
-              <label
-                key={role.value}
-                className={cn(
-                  "cursor-pointer rounded-xl border p-3 transition-all duration-200",
-                  checked
-                    ? "border-blush-400 bg-blush-50 ring-4 ring-blush-100"
-                    : "border-plum-200 hover:border-plum-300 hover:bg-cream",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value={role.value}
-                  checked={checked}
-                  onChange={() => set("role", role.value)}
-                  className="sr-only"
-                />
-                <span className="block text-sm font-medium text-plum-900">{role.label}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-plum-500">{role.description}</span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Select

@@ -4,13 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Store, Trash2 } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
-import { userRoles, type ManagedUser, type UserRole, type UserStatus } from "@/data/users";
+import type { ManagedUser, UserStatus } from "@/data/users";
 import { cn } from "@/lib/utils";
 
-export type SortKey = "name" | "role" | "store" | "joined";
+export type SortKey = "name" | "store" | "joined";
 export type Sort = { key: SortKey; dir: "asc" | "desc" };
 
-const roleTone: Record<UserRole, BadgeTone> = { admin: "blush", manager: "champagne", member: "plum" };
 const statusTone: Record<UserStatus, BadgeTone> = { active: "success", invited: "neutral", suspended: "danger" };
 const statusLabel: Record<UserStatus, string> = { active: "Active", invited: "Invited", suspended: "Suspended" };
 
@@ -21,8 +20,6 @@ export function formatJoined(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
-
-const roleLabel = (role: UserRole) => userRoles.find((r) => r.value === role)?.label ?? role;
 
 type UsersTableProps = {
   users: ManagedUser[];
@@ -120,8 +117,7 @@ export function UsersTable({ users, selected, onToggle, onToggleAll, sort, onSor
                 />
               </th>
               <SortHeader label="User" sortKey="name" sort={sort} onSort={onSort} />
-              <SortHeader label="Role" sortKey="role" sort={sort} onSort={onSort} />
-              <SortHeader label="Store" sortKey="store" sort={sort} onSort={onSort} className="hidden lg:table-cell" />
+              <SortHeader label="Store" sortKey="store" sort={sort} onSort={onSort} />
               <th scope="col" className="px-3 py-3 font-medium">
                 Status
               </th>
@@ -159,10 +155,7 @@ export function UsersTable({ users, selected, onToggle, onToggleAll, sort, onSor
                       </div>
                     </div>
                   </td>
-                  <td className="px-3 py-3">
-                    <Badge tone={roleTone[user.role]}>{roleLabel(user.role)}</Badge>
-                  </td>
-                  <td className="hidden px-3 py-3 text-plum-700 lg:table-cell">{user.store}</td>
+                  <td className="px-3 py-3 text-plum-700">{user.store}</td>
                   <td className="px-3 py-3">
                     <Badge tone={statusTone[user.status]} dot>
                       {statusLabel[user.status]}
@@ -203,7 +196,6 @@ export function UsersTable({ users, selected, onToggle, onToggleAll, sort, onSor
                 <p className="truncate font-medium text-plum-900">{user.name}</p>
                 <p className="truncate text-xs text-plum-500">{user.email}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <Badge tone={roleTone[user.role]}>{roleLabel(user.role)}</Badge>
                   <Badge tone={statusTone[user.status]} dot>
                     {statusLabel[user.status]}
                   </Badge>

@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
-import { stores, userRoles, userStatuses, type ManagedUser, type UserRole, type UserStatus } from "@/data/users";
+import { stores, userStatuses, type ManagedUser, type UserStatus } from "@/data/users";
 import { useUsers, type UserInput } from "@/hooks/useUsers";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "../PageHeader";
@@ -15,13 +15,11 @@ import { UserFormModal } from "./UserFormModal";
 import { UsersTable, type Sort, type SortKey } from "./UsersTable";
 
 const PAGE_SIZE = 8;
-const ROLE_ORDER: Record<UserRole, number> = { admin: 0, manager: 1, member: 2 };
 
-type Filters = { query: string; role: UserRole | ""; status: UserStatus | ""; store: string };
-const noFilters: Filters = { query: "", role: "", status: "", store: "" };
+type Filters = { query: string; status: UserStatus | ""; store: string };
+const noFilters: Filters = { query: "", status: "", store: "" };
 
 function compare(a: ManagedUser, b: ManagedUser, key: SortKey) {
-  if (key === "role") return ROLE_ORDER[a.role] - ROLE_ORDER[b.role];
   if (key === "joined") return a.joined.localeCompare(b.joined);
   return a[key].localeCompare(b[key]);
 }
@@ -46,7 +44,7 @@ export function UsersView() {
     setFilters((f) => ({ ...f, ...patch }));
     setPage(1);
   };
-  const hasFilters = filters.query !== "" || filters.role !== "" || filters.status !== "" || filters.store !== "";
+  const hasFilters = filters.query !== "" || filters.status !== "" || filters.store !== "";
 
   const counts = useMemo(
     () => ({
@@ -64,7 +62,6 @@ export function UsersView() {
       .filter(
         (u) =>
           (!q || u.name.toLowerCase().includes(q) || u.email.includes(q)) &&
-          (!filters.role || u.role === filters.role) &&
           (!filters.status || u.status === filters.status) &&
           (!filters.store || u.store === filters.store),
       )
@@ -241,15 +238,7 @@ export function UsersView() {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:w-[560px]">
-            <Select
-              label="Role"
-              hideLabel
-              placeholder="All roles"
-              options={userRoles}
-              value={filters.role}
-              onChange={(e) => updateFilters({ role: e.target.value as Filters["role"] })}
-            />
+          <div className="grid grid-cols-2 gap-3 xl:w-[380px]">
             <Select
               label="Status"
               hideLabel
@@ -265,7 +254,6 @@ export function UsersView() {
               options={stores.map((s) => ({ value: s, label: s }))}
               value={filters.store}
               onChange={(e) => updateFilters({ store: e.target.value })}
-              containerClassName="col-span-2 sm:col-span-1"
             />
           </div>
         </div>
