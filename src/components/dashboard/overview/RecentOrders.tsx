@@ -21,7 +21,7 @@ export function RecentOrders({ orders }: { orders: Order[] }) {
       <div className="-mx-5 mt-5 sm:-mx-6">
         <table className="w-full table-fixed text-sm">
           <thead>
-            <tr className="border-b border-plum-100 text-left text-xs text-plum-400">
+            <tr className="border-b border-plum-100 text-left text-xs text-plum-500">
               <th className="px-5 pb-3 font-medium sm:px-6">Customer</th>
               <th className="hidden w-44 px-3 pb-3 font-medium sm:table-cell">Order</th>
               <th className="w-[6.5rem] px-2 pb-3 font-medium sm:w-32 sm:px-3">Status</th>
@@ -38,7 +38,7 @@ export function RecentOrders({ orders }: { orders: Order[] }) {
                       <Avatar name={order.customer} size="sm" />
                       <div className="min-w-0">
                         <p className="truncate font-medium text-plum-900">{order.customer}</p>
-                        <p className="truncate text-xs text-plum-400">
+                        <p className="truncate text-xs text-plum-500">
                           {order.city}
                           <span className="sm:hidden">
                             {" "}
@@ -50,7 +50,7 @@ export function RecentOrders({ orders }: { orders: Order[] }) {
                   </td>
                   <td className="hidden px-3 py-3 sm:table-cell">
                     <p className="font-medium text-plum-700 tabular-nums">{order.id}</p>
-                    <p className="text-xs text-plum-400">
+                    <p className="text-xs text-plum-500">
                       {order.items} {order.items === 1 ? "item" : "items"} · {order.time}
                     </p>
                   </td>

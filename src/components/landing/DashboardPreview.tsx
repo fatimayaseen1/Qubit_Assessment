@@ -48,7 +48,7 @@ export function DashboardPreview({ className }: { className?: string }) {
         <span className="size-2.5 rounded-full bg-blush-300" />
         <span className="size-2.5 rounded-full bg-champagne-300" />
         <span className="size-2.5 rounded-full bg-plum-200" />
-        <div className="mx-auto hidden w-64 items-center gap-2 rounded-full bg-ivory px-3 py-1 text-[11px] text-plum-400 ring-1 ring-plum-100 sm:flex">
+        <div className="mx-auto hidden w-64 items-center gap-2 rounded-full bg-ivory px-3 py-1 text-[11px] text-plum-500 ring-1 ring-plum-100 sm:flex">
           <Search className="size-3" /> app.glowdesk.io/dashboard
         </div>
       </div>
@@ -74,7 +74,7 @@ export function DashboardPreview({ className }: { className?: string }) {
           {/* Top bar */}
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-plum-400">Good morning, Sofia</p>
+              <p className="text-[11px] text-plum-500">Good morning, Sofia</p>
               <p className="font-display text-lg text-plum-900 sm:text-xl">Brand overview</p>
             </div>
             <div className="flex items-center gap-2">
@@ -90,7 +90,7 @@ export function DashboardPreview({ className }: { className?: string }) {
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="rounded-2xl border border-plum-100 bg-cream/60 p-3 sm:p-4">
-                <p className="text-[11px] text-plum-400">{s.label}</p>
+                <p className="text-[11px] text-plum-500">{s.label}</p>
                 <p className="mt-1 text-base font-semibold text-plum-900 sm:text-lg">{s.value}</p>
                 <p className={cn("mt-1 text-[11px] font-medium", s.warn ? "text-amber-600" : "text-emerald-600")}>
                   {s.change}
@@ -122,7 +122,7 @@ export function DashboardPreview({ className }: { className?: string }) {
                 <path d={linePath} fill="none" stroke="var(--color-blush-500)" strokeWidth="3" strokeLinecap="round" />
                 <circle cx="320" cy="36" r="5" fill="white" stroke="var(--color-blush-500)" strokeWidth="3" />
               </svg>
-              <div className="mt-2 flex justify-between text-[10px] text-plum-400">
+              <div className="mt-2 flex justify-between text-[10px] text-plum-500">
                 {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"].map((m) => (
                   <span key={m}>{m}</span>
                 ))}

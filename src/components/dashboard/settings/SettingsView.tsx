@@ -428,7 +428,7 @@ export function SettingsView() {
           role="tablist"
           aria-label="Settings sections"
           aria-orientation="vertical"
-          className="grid grid-cols-3 gap-1 lg:sticky lg:top-28 lg:flex lg:h-fit lg:flex-col"
+          className="grid grid-cols-3 gap-1 lg:flex lg:h-fit lg:flex-col"
         >
           {tabs.map(({ key, label, icon: Icon }) => {
             const active = tab === key;

@@ -110,7 +110,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="grid size-8 cursor-pointer place-items-center rounded-lg text-plum-400 transition-colors hover:bg-plum-50 hover:text-plum-700"
+              className="grid size-8 cursor-pointer place-items-center rounded-lg text-plum-500 transition-colors hover:bg-plum-50 hover:text-plum-700"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -123,7 +123,7 @@ export function LoginForm() {
             <input type="checkbox" defaultChecked className="size-4 rounded accent-blush-500" />
             Remember me
           </label>
-          <span className="text-plum-400" title="Ask your Glowdesk admin to reset it">
+          <span className="text-plum-500" title="Ask your Glowdesk admin to reset it">
             Forgot password?
           </span>
         </div>

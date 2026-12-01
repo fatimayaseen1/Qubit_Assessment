@@ -105,7 +105,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="-mt-1 -mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl text-plum-400 transition-colors hover:bg-plum-50 hover:text-plum-800 disabled:opacity-50"
+                className="-mt-1 -mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl text-plum-500 transition-colors hover:bg-plum-50 hover:text-plum-800 disabled:opacity-50"
                 aria-label="Close dialog"
               >
                 <X className="size-5" />

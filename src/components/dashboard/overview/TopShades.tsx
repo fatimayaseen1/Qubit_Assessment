@@ -22,7 +22,7 @@ export function TopShades({ shades }: { shades: TopShade[] }) {
           const StockIcon = stock.icon;
           return (
             <li key={shade.name} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-              <span className="w-4 text-xs font-medium text-plum-300 tabular-nums">{i + 1}</span>
+              <span className="w-4 text-xs font-medium text-plum-400 tabular-nums">{i + 1}</span>
               <span
                 className="size-9 shrink-0 rounded-full shadow-soft ring-2 ring-white"
                 style={{ backgroundColor: shade.color }}
@@ -30,7 +30,7 @@ export function TopShades({ shades }: { shades: TopShade[] }) {
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-plum-900">{shade.name}</p>
-                <p className="truncate text-xs text-plum-400">
+                <p className="truncate text-xs text-plum-500">
                   {shade.units.toLocaleString("en-US")} sold · {shade.product}
                 </p>
               </div>

@@ -58,7 +58,7 @@ export function StatCard({ stat, periodLabel }: { stat: Stat; periodLabel: strin
               {up ? "+" : "−"}
               {Math.abs(stat.delta * 100).toFixed(1)}%
             </span>
-            <span className="text-plum-400">vs previous {periodLabel}</span>
+            <span className="text-plum-500">vs previous {periodLabel}</span>
           </p>
         </div>
         <Sparkline values={stat.trend} />

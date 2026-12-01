@@ -203,7 +203,7 @@ export function ProfileView() {
                       <Icon className="size-4" />
                     </span>
                     <div className="min-w-0">
-                      <dt className="text-xs text-plum-400">{label}</dt>
+                      <dt className="text-xs text-plum-500">{label}</dt>
                       <dd className="truncate text-sm font-medium text-plum-900">{value}</dd>
                     </div>
                   </div>

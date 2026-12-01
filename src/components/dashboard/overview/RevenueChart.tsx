@@ -27,7 +27,7 @@ function RevenueTooltip({
 
   return (
     <div className="min-w-44 rounded-xl border border-plum-100 bg-ivory px-3.5 py-3 shadow-card">
-      <p className="text-xs text-plum-400">{String(label)}</p>
+      <p className="text-xs text-plum-500">{String(label)}</p>
       <div className="mt-2 space-y-1.5">
         {[
           { key: "revenue", name: "This period", value: current, color: chartColors.current },

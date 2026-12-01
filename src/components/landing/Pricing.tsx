@@ -118,7 +118,7 @@ export function Pricing() {
                   <div className="mt-6 h-14">
                     <PlanPrice plan={plan} billing={billing} />
                   </div>
-                  <p className={cn("mt-1 h-5 text-xs", plan.highlighted ? "text-plum-300" : "text-plum-400")}>
+                  <p className={cn("mt-1 h-5 text-xs", plan.highlighted ? "text-plum-300" : "text-plum-500")}>
                     {plan.monthly !== null && billing === "yearly" && "Billed yearly"}
                   </p>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button, Container, Logo } from "@/components/ui";
 import { navLinks } from "@/data/landing";
@@ -62,13 +62,19 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-plum-950/55 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-plum-950/45 backdrop-blur-md lg:hidden"
             aria-hidden
           />
         )}
       </AnimatePresence>
 
-      <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 pt-3 pb-3 transition-[background] duration-300 sm:pt-4",
+          // Once scrolled, a cream fade behind the floating pill hides content in the gap above it.
+          scrolled && !open && "bg-gradient-to-b from-cream from-70% to-transparent",
+        )}
+      >
         <Container>
           <nav
             className={cn(
@@ -76,7 +82,7 @@ export function Navbar() {
               open
                 ? "border-plum-100 bg-ivory shadow-card"
                 : scrolled
-                  ? "glass border-plum-100 shadow-soft"
+                  ? "border-plum-100 bg-ivory shadow-soft"
                   : "border-transparent bg-transparent",
             )}
             aria-label="Main"
@@ -118,9 +124,13 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="grid size-10 place-items-center rounded-full text-plum-800 transition-colors hover:bg-plum-100 lg:hidden"
+              className={cn(
+                "grid size-10 place-items-center rounded-full transition-colors lg:hidden",
+                open ? "bg-plum-900 text-ivory hover:bg-plum-800" : "text-plum-800 hover:bg-plum-100",
+              )}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-menu"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -129,30 +139,92 @@ export function Navbar() {
           <AnimatePresence>
             {open && (
               <motion.div
+                id="mobile-menu"
                 initial={{ opacity: 0, y: -12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="mt-2 rounded-3xl border border-plum-100 bg-ivory p-4 shadow-[0_24px_60px_-20px_rgb(26_13_30/0.45)] lg:hidden"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="relative mt-3 overflow-hidden rounded-[2rem] border border-plum-100 bg-ivory shadow-[0_30px_80px_-24px_rgb(26_13_30/0.55)] lg:hidden"
               >
-                <ul className="space-y-1">
-                  {navLinks.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        onClick={() => setOpen(false)}
-                        className="block rounded-2xl px-4 py-3 text-lg font-semibold text-plum-900 transition-colors hover:bg-blush-50 active:bg-blush-100"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-plum-100 pt-4">
-                  <Button href="/login" variant="outline">
-                    Log in
-                  </Button>
-                  <Button href="/login">Start free trial</Button>
+                {/* Brand atmosphere: grain + soft blush / champagne glows (same as the hero) */}
+                <div className="bg-grain pointer-events-none absolute inset-0 opacity-60" />
+                <div className="pointer-events-none absolute -top-24 -right-16 size-64 rounded-full bg-blush-200/60 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-28 -left-16 size-64 rounded-full bg-champagne-100/80 blur-3xl" />
+
+                <div className="relative px-5 pt-6 pb-5 sm:px-8 sm:pt-8">
+                  <p className="px-3 text-xs font-semibold tracking-[0.2em] text-blush-600 uppercase">Explore Glowdesk</p>
+
+                  <motion.ul
+                    className="mt-3"
+                    initial="hidden"
+                    animate="show"
+                    variants={{ show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
+                  >
+                    {navLinks.map((link, i) => {
+                      const isActive = active === link.href;
+                      return (
+                        <motion.li
+                          key={link.href}
+                          variants={{
+                            hidden: { opacity: 0, x: -14 },
+                            show: { opacity: 1, x: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
+                          }}
+                          className="border-b border-plum-100/80 last:border-0"
+                        >
+                          <a
+                            href={link.href}
+                            onClick={() => setOpen(false)}
+                            aria-current={isActive ? "true" : undefined}
+                            className={cn(
+                              "group flex items-center gap-4 rounded-2xl px-3 py-3.5 transition-colors duration-200",
+                              isActive ? "bg-blush-50" : "hover:bg-blush-50/70 active:bg-blush-100/70",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "w-6 text-xs font-semibold tabular-nums",
+                                isActive ? "text-blush-600" : "text-plum-400 group-hover:text-blush-500",
+                              )}
+                            >
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span
+                              className={cn(
+                                "flex-1 font-display text-[1.65rem] leading-tight sm:text-3xl",
+                                isActive ? "text-blush-700 italic" : "text-plum-900",
+                              )}
+                            >
+                              {link.label}
+                            </span>
+                            <span
+                              className={cn(
+                                "grid size-9 place-items-center rounded-full transition-all duration-300",
+                                isActive
+                                  ? "bg-blush-500 text-white"
+                                  : "bg-plum-50 text-plum-500 group-hover:translate-x-0.5 group-hover:bg-blush-100 group-hover:text-blush-600",
+                              )}
+                            >
+                              <ArrowUpRight className="size-4" />
+                            </span>
+                          </a>
+                        </motion.li>
+                      );
+                    })}
+                  </motion.ul>
+                </div>
+
+                <div className="relative border-t border-plum-100 bg-cream/80 px-5 py-5 sm:px-8">
+                  <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
+                    <Button href="/login" variant="outline" size="lg" className="w-full">
+                      Log in
+                    </Button>
+                    <Button href="/login" size="lg" className="w-full">
+                      Start free trial <ArrowRight className="hidden size-4 sm:block" />
+                    </Button>
+                  </div>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-plum-500">
+                    <Sparkles className="size-3.5 text-champagne-500" /> 14-day free trial · No credit card needed
+                  </p>
                 </div>
               </motion.div>
             )}

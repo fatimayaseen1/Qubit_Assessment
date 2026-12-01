@@ -68,7 +68,7 @@ export function FAQ() {
   return (
     <section id="faq" className="scroll-mt-24 py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+        <Reveal className="lg:self-start">
           <SectionHeading
             align="left"
             eyebrow="FAQ"

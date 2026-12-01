@@ -218,20 +218,20 @@ export function UsersView() {
         {/* Toolbar: search + filters */}
         <div className="flex flex-col gap-3 border-b border-plum-100 p-4 sm:p-5 xl:flex-row xl:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-500" />
             <input
               type="search"
               value={filters.query}
               onChange={(e) => updateFilters({ query: e.target.value })}
               placeholder="Search by name or email…"
               aria-label="Search users"
-              className="h-11 w-full rounded-xl border border-plum-200 bg-ivory pr-10 pl-10 text-sm text-plum-900 transition-all placeholder:text-plum-300 hover:border-plum-300 focus:border-blush-400 focus:ring-4 focus:ring-blush-100 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-xl border border-plum-200 bg-ivory pr-10 pl-10 text-sm text-plum-900 transition-all placeholder:text-plum-400 hover:border-plum-300 focus:border-blush-400 focus:ring-4 focus:ring-blush-100 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {filters.query && (
               <button
                 type="button"
                 onClick={() => updateFilters({ query: "" })}
-                className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-plum-400 hover:bg-plum-50 hover:text-plum-700"
+                className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-plum-500 hover:bg-plum-50 hover:text-plum-700"
                 aria-label="Clear search"
               >
                 <X className="size-4" />

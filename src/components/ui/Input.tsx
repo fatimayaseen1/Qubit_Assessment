@@ -26,7 +26,7 @@ export function Input({ label, error, hint, icon, trailing, id, className, conta
       )}
       <div className="relative">
         {icon && (
-          <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-plum-400 [&>svg]:size-4">
+          <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-plum-500 [&>svg]:size-4">
             {icon}
           </span>
         )}
@@ -36,7 +36,7 @@ export function Input({ label, error, hint, icon, trailing, id, className, conta
           aria-describedby={describedBy}
           className={cn(
             "h-11 w-full rounded-xl border bg-ivory px-3.5 text-sm text-plum-900 transition-all duration-200",
-            "placeholder:text-plum-300 focus:ring-4 focus:outline-none",
+            "placeholder:text-plum-400 focus:ring-4 focus:outline-none",
             error
               ? "border-red-300 focus:border-red-400 focus:ring-red-100"
               : "border-plum-200 hover:border-plum-300 focus:border-blush-400 focus:ring-blush-100",
@@ -53,7 +53,7 @@ export function Input({ label, error, hint, icon, trailing, id, className, conta
           {error}
         </p>
       ) : hint ? (
-        <p id={`${inputId}-hint`} className="text-xs text-plum-400">
+        <p id={`${inputId}-hint`} className="text-xs text-plum-500">
           {hint}
         </p>
       ) : null}

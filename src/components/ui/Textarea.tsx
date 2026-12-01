@@ -27,7 +27,7 @@ export function Textarea({ label, error, hint, id, className, containerClassName
         aria-invalid={error ? true : undefined}
         className={cn(
           "min-h-28 w-full resize-y rounded-xl border bg-ivory px-3.5 py-3 text-sm text-plum-900 transition-all duration-200",
-          "placeholder:text-plum-300 focus:ring-4 focus:outline-none",
+          "placeholder:text-plum-400 focus:ring-4 focus:outline-none",
           error
             ? "border-red-300 focus:border-red-400 focus:ring-red-100"
             : "border-plum-200 hover:border-plum-300 focus:border-blush-400 focus:ring-blush-100",
@@ -36,9 +36,9 @@ export function Textarea({ label, error, hint, id, className, containerClassName
         {...props}
       />
       <div className="flex justify-between gap-3 text-xs">
-        {error ? <p className="text-red-600">{error}</p> : <p className="text-plum-400">{hint}</p>}
+        {error ? <p className="text-red-600">{error}</p> : <p className="text-plum-500">{hint}</p>}
         {maxLength && (
-          <p className={cn("shrink-0 tabular-nums", length > maxLength * 0.9 ? "text-amber-600" : "text-plum-400")}>
+          <p className={cn("shrink-0 tabular-nums", length > maxLength * 0.9 ? "text-amber-600" : "text-plum-500")}>
             {length}/{maxLength}
           </p>
         )}

@@ -72,7 +72,7 @@ function QuickSearch() {
 
   return (
     <div ref={wrapperRef} className="relative hidden w-full max-w-sm md:block">
-      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-400" />
+      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-500" />
       <input
         ref={inputRef}
         value={query}
@@ -100,7 +100,7 @@ function QuickSearch() {
         aria-expanded={open}
         aria-controls="quick-search-results"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-plum-100 bg-cream px-1.5 py-0.5 font-sans text-[10px] font-medium text-plum-400">
+      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-plum-100 bg-cream px-1.5 py-0.5 font-sans text-[10px] font-medium text-plum-500">
         ⌘K
       </kbd>
 
@@ -113,7 +113,7 @@ function QuickSearch() {
             className="absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-2xl border border-plum-100 bg-ivory p-1.5 shadow-card"
           >
             {results.length === 0 ? (
-              <li className="px-3 py-6 text-center text-sm text-plum-400">No pages match “{query}”</li>
+              <li className="px-3 py-6 text-center text-sm text-plum-500">No pages match “{query}”</li>
             ) : (
               results.map((item, i) => {
                 const Icon = item.icon;
@@ -133,9 +133,9 @@ function QuickSearch() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium text-plum-900">{item.label}</span>
-                        <span className="block truncate text-xs text-plum-400">{item.description}</span>
+                        <span className="block truncate text-xs text-plum-500">{item.description}</span>
                       </span>
-                      {i === highlight && <CornerDownLeft className="size-3.5 text-plum-400" />}
+                      {i === highlight && <CornerDownLeft className="size-3.5 text-plum-500" />}
                     </button>
                   </li>
                 );
@@ -227,7 +227,7 @@ function NotificationsMenu() {
                           {isUnread && <span className="size-1.5 shrink-0 rounded-full bg-blush-500" />}
                         </span>
                         <span className="block truncate text-xs text-plum-500">{n.description}</span>
-                        <span className="mt-0.5 block text-[11px] text-plum-400">{n.time}</span>
+                        <span className="mt-0.5 block text-[11px] text-plum-500">{n.time}</span>
                       </span>
                     </button>
                   </li>
@@ -266,10 +266,10 @@ function UserMenu() {
         <Avatar name={user.name} size="sm" />
         <span className="hidden text-left sm:block">
           <span className="block text-sm leading-tight font-medium text-plum-900">{user.name.split(" ")[0]}</span>
-          <span className="block text-[11px] leading-tight text-plum-400">Admin</span>
+          <span className="block text-[11px] leading-tight text-plum-500">Admin</span>
         </span>
         <ChevronDown
-          className={cn("hidden size-4 text-plum-400 transition-transform sm:block", open && "rotate-180")}
+          className={cn("hidden size-4 text-plum-500 transition-transform sm:block", open && "rotate-180")}
         />
       </button>
 
@@ -334,7 +334,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
   const title = titleForPath(pathname);
 
   return (
-    <header className="glass sticky top-0 z-30 border-b border-plum-100/80">
+    <header className="sticky top-0 z-30 border-b border-plum-100 bg-ivory shadow-[0_1px_0_rgb(42_23_48/0.04),0_8px_24px_-16px_rgb(42_23_48/0.18)]">
       <div className="flex h-16 items-center gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <button
           type="button"
@@ -346,7 +346,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
         </button>
 
         <div className="min-w-0 flex-1 md:flex-none md:pr-6">
-          <p className="hidden text-xs text-plum-400 sm:block">
+          <p className="hidden text-xs text-plum-500 sm:block">
             Glowdesk <span className="mx-1">/</span> {title}
           </p>
           <h1 className="truncate font-display text-xl text-plum-900 sm:text-2xl">{title}</h1>

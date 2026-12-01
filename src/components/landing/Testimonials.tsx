@@ -41,7 +41,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
         </span>
         <div>
           <p className="text-sm font-semibold text-plum-900">{t.name}</p>
-          <p className="text-xs text-plum-400">{t.role}</p>
+          <p className="text-xs text-plum-500">{t.role}</p>
         </div>
       </figcaption>
     </figure>

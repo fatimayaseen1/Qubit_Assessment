@@ -107,12 +107,12 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 1, ease }}
             className="absolute top-1/3 -left-4 hidden lg:block xl:-left-14"
           >
-            <div className="glass flex animate-float items-center gap-3 rounded-2xl border border-plum-100 p-3 pr-5 shadow-card">
+            <div className="flex animate-float bg-ivory items-center gap-3 rounded-2xl border border-plum-100 p-3 pr-5 shadow-card">
               <span className="grid size-10 place-items-center rounded-xl bg-amber-50 text-amber-600">
                 <AlertTriangle className="size-5" />
               </span>
               <div>
-                <p className="text-xs text-plum-400">Low stock alert</p>
+                <p className="text-xs text-plum-500">Low stock alert</p>
                 <p className="text-sm font-semibold text-plum-900">Rose Velvet 04 · 12 left</p>
               </div>
             </div>
@@ -124,12 +124,12 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 1.2, ease }}
             className="absolute -right-4 bottom-16 hidden lg:block xl:-right-12"
           >
-            <div className="glass flex animate-float items-center gap-3 rounded-2xl border border-plum-100 p-3 pr-5 shadow-card [animation-delay:-3s]">
+            <div className="flex animate-float bg-ivory items-center gap-3 rounded-2xl border border-plum-100 p-3 pr-5 shadow-card [animation-delay:-3s]">
               <span className="grid size-10 place-items-center rounded-xl bg-blush-100 text-blush-600">
                 <ShoppingBag className="size-5" />
               </span>
               <div>
-                <p className="text-xs text-plum-400">New order · just now</p>
+                <p className="text-xs text-plum-500">New order · just now</p>
                 <p className="text-sm font-semibold text-plum-900">+$128.00 from Paris</p>
               </div>
             </div>

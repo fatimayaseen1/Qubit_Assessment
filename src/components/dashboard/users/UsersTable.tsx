@@ -200,7 +200,7 @@ export function UsersTable({ users, selected, onToggle, onToggleAll, sort, onSor
                     {statusLabel[user.status]}
                   </Badge>
                 </div>
-                <p className="mt-2 flex items-center gap-1.5 text-xs text-plum-400">
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-plum-500">
                   <Store className="size-3.5" /> {user.store} · Joined {formatJoined(user.joined)}
                 </p>
               </div>
