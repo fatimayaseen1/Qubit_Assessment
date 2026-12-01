@@ -9,3 +9,5 @@ export { Avatar, initials } from "./Avatar";
 export { ToastProvider, useToast } from "./Toast";
 export { Modal } from "./Modal";
 export { Select } from "./Select";
+export { Switch } from "./Switch";
+export { Textarea } from "./Textarea";

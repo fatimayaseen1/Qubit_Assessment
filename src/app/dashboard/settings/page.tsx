@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/ComingSoon";
-import { PageHeader } from "@/components/dashboard/PageHeader";
+import { SettingsView } from "@/components/dashboard/settings/SettingsView";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default function SettingsPage() {
-  return (
-    <>
-      <PageHeader title="Settings" description="Notifications, security and workspace preferences." />
-      <ComingSoon label="Settings" />
-    </>
-  );
+  return <SettingsView />;
 }
