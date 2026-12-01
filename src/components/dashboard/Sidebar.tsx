@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Avatar } from "@/components/ui/Avatar";
 import { Logo, LogoMark } from "@/components/ui/Logo";
-import { isNavActive, navForRole } from "@/config/dashboard";
+import { dashboardNav, isNavActive } from "@/config/dashboard";
 import { cn } from "@/lib/utils";
 
 type SidebarContentProps = {
@@ -20,8 +20,8 @@ type SidebarContentProps = {
 
 function SidebarContent({ collapsed, layoutId, onNavigate }: SidebarContentProps) {
   const pathname = usePathname();
-  const { user, isAdmin, logout } = useAuth();
-  const sections = navForRole(user?.role);
+  const { user, logout } = useAuth();
+  const sections = dashboardNav;
 
   return (
     <div className="flex h-full flex-col">
@@ -75,11 +75,6 @@ function SidebarContent({ collapsed, layoutId, onNavigate }: SidebarContentProps
                           )}
                           <Icon className="relative size-[18px] shrink-0" />
                           {!collapsed && <span className="relative">{item.label}</span>}
-                          {!collapsed && item.roles?.includes("admin") && (
-                            <span className="relative ml-auto rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-champagne-300 uppercase">
-                              Admin
-                            </span>
-                          )}
                         </Link>
                         {/* Tooltip when collapsed */}
                         {collapsed && (
@@ -96,7 +91,7 @@ function SidebarContent({ collapsed, layoutId, onNavigate }: SidebarContentProps
       </nav>
 
       {/* Plan card */}
-      {!collapsed && isAdmin && (
+      {!collapsed && user && (
         <div className="mx-4 mb-4 overflow-hidden rounded-2xl bg-gradient-to-br from-blush-500/25 via-plum-800 to-plum-900 p-4 ring-1 ring-white/10">
           <Sparkles className="size-5 text-champagne-300" />
           <p className="mt-2 text-sm font-semibold text-white">Studio plan</p>
@@ -118,7 +113,7 @@ function SidebarContent({ collapsed, layoutId, onNavigate }: SidebarContentProps
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-white">{user?.name ?? "Loading…"}</p>
-              <p className="truncate text-xs text-plum-400">{user ? `${user.title} · ${isAdmin ? "Admin" : "Member"}` : ""}</p>
+              <p className="truncate text-xs text-plum-400">{user ? `${user.title} · Admin` : ""}</p>
             </div>
           )}
           {!collapsed && (

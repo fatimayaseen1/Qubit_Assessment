@@ -7,10 +7,10 @@ This repository contains both parts of the technical assessment in a single Next
 | Task | Route | What it is |
 |---|---|---|
 | **1 · SaaS landing page** | `/` | Marketing site for Glowdesk |
-| **2 · Admin dashboard** | `/dashboard` | The product itself, behind a role-based login |
+| **2 · Admin dashboard** | `/dashboard` | The product itself, behind an admin login |
 
 🔗 **Live demo:** _add your Vercel URL here_
-🔑 **Try it:** open `/login` and sign in with the admin or member credentials shared with this submission.
+🔑 **Try it:** open `/login` and sign in with the admin credentials shared with this submission.
 
 ---
 
@@ -30,8 +30,8 @@ This repository contains both parts of the technical assessment in a single Next
 
 ### Task 2: Admin dashboard (`/dashboard`)
 
-- **Login and roles.** Accounts are checked on the server against environment variables. The session is a signed, HttpOnly cookie, and routes are protected before the page renders (`proxy.ts`).
-- **Sidebar navigation.** Changes by role, collapses to icons (and remembers it), and becomes a slide-out drawer on mobile.
+- **Admin login.** The email and password are checked on the server against environment variables. The session is a signed, HttpOnly cookie, and routes are protected before the page renders (`proxy.ts`).
+- **Sidebar navigation.** Collapses to icons (and remembers it), and becomes a slide-out drawer on mobile.
 - **Top bar.** ⌘K quick search, a notifications menu with unread count, and a user menu.
 - **Overview.**
   - A date range filter (7D, 30D or 12M) that updates every number on the page.
@@ -43,21 +43,11 @@ This repository contains both parts of the technical assessment in a single Next
   - Sortable columns and pagination.
   - **Add, edit and delete** in accessible dialogs, with validation (including duplicate emails).
   - Bulk delete, and a card layout on mobile.
-- **Profile.** Edit your name (saved through the API), phone, location and bio. Unsaved changes are detected, and a card shows what your role can and can't do.
+- **Profile.** Edit your name (saved through the API), phone, location and bio. Unsaved changes are detected.
 - **Settings.**
   - Notification switches and a digest setting.
   - Security: change password with a strength meter, a two-factor toggle and active sessions.
   - Preferences: currency, time zone and date format, a compact sidebar, and reset demo data.
-
-### Roles
-
-| | Admin | Member |
-|---|---|---|
-| Overview | Brand-wide statistics, sales by channel, CSV export | Their store (Paris Flagship), monthly goal, read-only |
-| User management | ✅ Full access | 🚫 Hidden from the sidebar and blocked by the server |
-| Profile and settings | ✅ | ✅ (no team-activity alerts) |
-
-A member who types `/dashboard/users` is sent back to `/dashboard` and shown an "Admins only" notice.
 
 ---
 
@@ -97,9 +87,6 @@ All values are read **on the server only**. None use the `NEXT_PUBLIC_` prefix, 
 | `ADMIN_NAME` | | Display name for the admin account |
 | `ADMIN_EMAIL` | ✅ | Admin sign-in email |
 | `ADMIN_PASSWORD` | ✅ | Admin password |
-| `USER_NAME` | | Display name for the member account |
-| `USER_EMAIL` | ✅ | Member sign-in email |
-| `USER_PASSWORD` | ✅ | Member password |
 
 > Restart `npm run dev` after editing `.env`. On Vercel, add the same keys under **Settings → Environment Variables**, then redeploy.
 
@@ -121,7 +108,7 @@ src/
 │   ├── landing/                  # One component per landing section
 │   ├── auth/                     # AuthProvider (useAuth), LoginForm
 │   └── dashboard/                # Shell (Sidebar, Topbar) + overview / users / profile / settings
-├── config/                       # Dashboard navigation (with roles), chart colours
+├── config/                       # Dashboard navigation, chart colours
 ├── data/                         # Mock data: landing copy, analytics, users, notifications
 ├── hooks/                        # useUsers (mock API), useLocalStorage, useClickOutside
 ├── lib/                          # session signing, auth client, server-only env access, utils
@@ -132,14 +119,12 @@ src/
 
 ## Architecture notes
 
-**Authentication.** `POST /api/auth/login` compares the submitted details with the accounts in `.env`, using a constant-time comparison. On success it sets a **signed (HMAC-SHA256), HttpOnly** cookie. `proxy.ts` checks the signature on every `/dashboard/*` request, so a missing, expired or edited cookie is redirected to `/login`. Changing the role inside the cookie breaks the signature.
+**Authentication.** `POST /api/auth/login` compares the submitted details with the admin account in `.env`, using a constant-time comparison. On success it sets a **signed (HMAC-SHA256), HttpOnly** cookie. `proxy.ts` checks the signature on every `/dashboard/*` request, so a missing, expired or edited cookie is redirected to `/login`. Editing the cookie breaks the signature.
 
 **Mock data and API.** The brief allows dummy data, so there's no database:
 - Analytics data is generated from a fixed seed, so the numbers are the same every time the page loads.
 - Users are stored in `localStorage` through `useUsers()`. It behaves like an API: each call is async, waits briefly, validates the input (for example, rejecting duplicate emails) and returns `{ ok, error }`.
 - To switch to a real backend, only the bodies of the four functions in `src/hooks/useUsers.ts` need to change.
-
-**Role-based UI.** Navigation is configured in `src/config/dashboard.ts` with an optional `roles` field. The sidebar, quick search and user menu all read from it. Admin-only routes are listed once in `ADMIN_ONLY_ROUTES` and enforced by the proxy.
 
 ---
 

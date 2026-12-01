@@ -4,7 +4,6 @@
  */
 
 export type Period = "7d" | "30d" | "12m";
-export type Scope = "brand" | "store";
 
 export const periods: { value: Period; label: string; long: string }[] = [
   { value: "7d", label: "7D", long: "Last 7 days" },
@@ -45,13 +44,12 @@ function labelsFor(period: Period) {
   });
 }
 
-const SCOPE_FACTOR: Record<Scope, number> = { brand: 1, store: 0.19 };
 const BASE_PER_POINT: Record<Period, number> = { "7d": 2_900, "30d": 2_750, "12m": 78_000 };
 
-export function getRevenueSeries(period: Period, scope: Scope): RevenuePoint[] {
+export function getRevenueSeries(period: Period): RevenuePoint[] {
   const labels = labelsFor(period);
-  const rand = rng((period === "7d" ? 7 : period === "30d" ? 30 : 12) * (scope === "brand" ? 101 : 211));
-  const base = BASE_PER_POINT[period] * SCOPE_FACTOR[scope];
+  const rand = rng((period === "7d" ? 7 : period === "30d" ? 30 : 12) * 101);
+  const base = BASE_PER_POINT[period];
 
   return labels.map((label, i) => {
     const trend = 0.78 + (i / labels.length) * 0.4; // steady growth
@@ -77,8 +75,8 @@ export type Stat = {
 
 const AVG_ORDER = 54;
 
-export function getStats(period: Period, scope: Scope): Stat[] {
-  const series = getRevenueSeries(period, scope);
+export function getStats(period: Period): Stat[] {
+  const series = getRevenueSeries(period);
   const sum = (key: "revenue" | "previous") => series.reduce((total, p) => total + p[key], 0);
   const revenue = sum("revenue");
   const previous = sum("previous");
@@ -87,24 +85,6 @@ export function getStats(period: Period, scope: Scope): Stat[] {
 
   const orders = Math.round(revenue / AVG_ORDER);
   const prevOrders = Math.round(previous / (AVG_ORDER * 0.97));
-  const units = Math.round(orders * 2.3);
-
-  if (scope === "store") {
-    return [
-      { key: "revenue", label: "Store revenue", value: revenue, format: "currency", delta: revenueDelta, upIsGood: true, trend },
-      {
-        key: "orders",
-        label: "Orders",
-        value: orders,
-        format: "number",
-        delta: (orders - prevOrders) / prevOrders,
-        upIsGood: true,
-        trend: trend.map((v) => v / AVG_ORDER),
-      },
-      { key: "units", label: "Units sold", value: units, format: "number", delta: 0.091, upIsGood: true, trend: trend.map((v) => (v / AVG_ORDER) * 2.3) },
-      { key: "returns", label: "Return rate", value: 2.4, format: "percent", delta: -0.12, upIsGood: false, trend: [3.1, 3, 2.9, 3, 2.8, 2.7, 2.8, 2.6, 2.6, 2.5, 2.5, 2.4] },
-    ];
-  }
 
   const customers = Math.round(orders * 0.62);
   return [
@@ -171,6 +151,3 @@ export const recentOrders: Order[] = [
   { id: "#4817", customer: "Sara Lindqvist", city: "Stockholm", items: 1, total: 42, status: "refunded", time: "5 h ago" },
   { id: "#4816", customer: "Noor Malik", city: "Lahore", items: 4, total: 158, status: "paid", time: "Yesterday" },
 ];
-
-/** Member view: the store they manage and its monthly goal. */
-export const memberStore = { name: "Paris Flagship", goal: 21_000 };

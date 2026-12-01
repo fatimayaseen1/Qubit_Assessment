@@ -8,7 +8,6 @@ type AuthContextValue = {
   /** `null` while loading or when signed out. */
   user: User | null;
   loading: boolean;
-  isAdmin: boolean;
   updateUser: (patch: { name?: string; email?: string }) => Promise<AuthResult>;
   logout: () => Promise<void>;
 };
@@ -48,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, isAdmin: user?.role === "admin", updateUser, logout }),
+    () => ({ user, loading, updateUser, logout }),
     [user, loading, updateUser, logout],
   );
 

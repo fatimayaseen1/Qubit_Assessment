@@ -88,16 +88,16 @@ function AutoSaveNote() {
 
 /* ───────────── Notifications ───────────── */
 
-function NotificationsTab({ settings, update, isAdmin }: { settings: Settings; update: (s: Settings) => void; isAdmin: boolean }) {
+function NotificationsTab({ settings, update }: { settings: Settings; update: (s: Settings) => void }) {
   const n = settings.notifications;
   const setN = (key: keyof Settings["notifications"], value: boolean) =>
     update({ ...settings, notifications: { ...n, [key]: value } });
 
-  const rows: { key: keyof Settings["notifications"]; label: string; description: string; adminOnly?: boolean }[] = [
+  const rows: { key: keyof Settings["notifications"]; label: string; description: string }[] = [
     { key: "newOrders", label: "New orders", description: "A heads-up whenever an order is placed in your store." },
     { key: "lowStock", label: "Low-stock alerts", description: "When a shade drops below its reorder level." },
     { key: "weeklyReport", label: "Weekly performance report", description: "Revenue, top shades and trends every Monday." },
-    { key: "teamActivity", label: "Team activity", description: "When people join, change roles or are removed.", adminOnly: true },
+    { key: "teamActivity", label: "Team activity", description: "When people join, change roles or are removed." },
     { key: "productNews", label: "Glowdesk product news", description: "New features and beauty-ops tips, about once a month." },
   ];
 
@@ -105,11 +105,9 @@ function NotificationsTab({ settings, update, isAdmin }: { settings: Settings; u
     <div className="space-y-6">
       <Panel title="Email notifications" description="Choose what lands in your inbox." footer={<AutoSaveNote />}>
         <div className="divide-y divide-plum-50">
-          {rows
-            .filter((r) => !r.adminOnly || isAdmin)
-            .map((r) => (
-              <Switch key={r.key} label={r.label} description={r.description} checked={n[r.key]} onChange={(v) => setN(r.key, v)} />
-            ))}
+          {rows.map((r) => (
+            <Switch key={r.key} label={r.label} description={r.description} checked={n[r.key]} onChange={(v) => setN(r.key, v)} />
+          ))}
         </div>
       </Panel>
 
@@ -407,7 +405,7 @@ function PreferencesTab({ settings, update, onResetAll }: { settings: Settings; 
 /* ───────────── View ───────────── */
 
 export function SettingsView() {
-  const { user, isAdmin } = useAuth();
+  const { user } = useAuth();
   const toast = useToast();
   const [tab, setTab] = useState<TabKey>("notifications");
   const [settings, setSettings] = useLocalStorage<Settings>(`glowdesk:settings:${user?.id ?? "anon"}`, DEFAULT_SETTINGS);
@@ -467,7 +465,7 @@ export function SettingsView() {
             <div className="h-96 animate-pulse rounded-3xl bg-plum-50" />
           ) : (
             <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-              {tab === "notifications" && <NotificationsTab settings={settings} update={setSettings} isAdmin={isAdmin} />}
+              {tab === "notifications" && <NotificationsTab settings={settings} update={setSettings} />}
               {tab === "security" && <SecurityTab settings={settings} update={setSettings} />}
               {tab === "preferences" && <PreferencesTab settings={settings} update={setSettings} onResetAll={resetAll} />}
             </motion.div>

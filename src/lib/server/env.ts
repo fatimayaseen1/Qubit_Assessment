@@ -14,11 +14,6 @@ export type Account = {
   title: string;
 };
 
-const TITLES: Record<Role, string> = {
-  admin: "Brand Owner",
-  user: "Store Manager",
-};
-
 export function getSessionSecret() {
   const secret = process.env.SESSION_SECRET;
   if (!secret || secret.length < 32) {
@@ -27,26 +22,19 @@ export function getSessionSecret() {
   return secret;
 }
 
-/** Accounts configured in .env. Incomplete entries are skipped. */
+/** The admin account configured in .env (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME). */
 export function getAccounts(): Account[] {
-  const accounts: Account[] = [];
-  const entries: [Role, string][] = [
-    ["admin", "ADMIN"],
-    ["user", "USER"],
-  ];
-
-  for (const [role, prefix] of entries) {
-    const email = process.env[`${prefix}_EMAIL`];
-    const password = process.env[`${prefix}_PASSWORD`];
-    if (!email || !password) continue;
-    accounts.push({
-      id: `u_${role}`,
-      name: process.env[`${prefix}_NAME`] || (role === "admin" ? "Admin" : "Member"),
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) return [];
+  return [
+    {
+      id: "u_admin",
+      name: process.env.ADMIN_NAME || "Admin",
       email: email.trim().toLowerCase(),
       password,
-      role,
-      title: TITLES[role],
-    });
-  }
-  return accounts;
+      role: "admin",
+      title: "Brand Owner",
+    },
+  ];
 }

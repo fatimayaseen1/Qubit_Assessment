@@ -8,7 +8,7 @@ const stockStyles: Record<StockStatus, { label: string; icon: typeof CheckCircle
   out: { label: "Sold out", icon: XCircle, className: "bg-red-50 text-red-700" },
 };
 
-export function TopShades({ shades, scale = 1 }: { shades: TopShade[]; scale?: number }) {
+export function TopShades({ shades }: { shades: TopShade[] }) {
   return (
     <section className="rounded-3xl border border-plum-100 bg-ivory p-5 shadow-soft sm:p-6" aria-labelledby="shades-title">
       <h3 id="shades-title" className="text-base font-semibold text-plum-900">
@@ -31,12 +31,12 @@ export function TopShades({ shades, scale = 1 }: { shades: TopShade[]; scale?: n
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-plum-900">{shade.name}</p>
                 <p className="truncate text-xs text-plum-400">
-                  {Math.round(shade.units * scale).toLocaleString("en-US")} sold · {shade.product}
+                  {shade.units.toLocaleString("en-US")} sold · {shade.product}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-1">
                 <span className="text-sm font-semibold text-plum-900 tabular-nums">
-                  {formatCurrency(shade.revenue * scale)}
+                  {formatCurrency(shade.revenue)}
                 </span>
                 <span
                   className={cn(

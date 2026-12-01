@@ -7,7 +7,7 @@
  * Uses Web Crypto, so it runs in both the proxy and Node route handlers.
  */
 
-export type Role = "admin" | "user";
+export type Role = "admin";
 
 export type Session = {
   id: string;
@@ -23,13 +23,6 @@ export const SESSION_COOKIE = "glowdesk_session";
 
 /** Seven days, in seconds. */
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
-
-/** Dashboard routes only admins may open. */
-export const ADMIN_ONLY_ROUTES = ["/dashboard/users"];
-
-export function isAdminOnly(pathname: string) {
-  return ADMIN_ONLY_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
-}
 
 const encoder = new TextEncoder();
 
@@ -77,7 +70,7 @@ export async function verifySessionToken(token: string | undefined | null, secre
     if (!bytesEqual(expected, fromBase64Url(signature))) return null;
 
     const session = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as Session;
-    if (session.role !== "admin" && session.role !== "user") return null;
+    if (session.role !== "admin") return null;
     if (typeof session.exp !== "number" || session.exp < Date.now()) return null;
     return session;
   } catch {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2, Lock, Mail, MapPin, Phone, Store, UserRound } from "lucide-react";
+import { Check, Loader2, Mail, MapPin, Phone, Store, UserRound } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Avatar } from "@/components/ui/Avatar";
@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { useToast } from "@/components/ui/Toast";
-import { memberStore } from "@/data/analytics";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import type { User } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -24,11 +23,11 @@ const BIO_MAX = 280;
 const PHONE_RE = /^[+()\d\s-]{7,20}$/;
 
 const permissions = [
-  { label: "View brand overview & analytics", admin: true, user: true },
-  { label: "Edit your own profile & settings", admin: true, user: true },
-  { label: "Export revenue reports", admin: true, user: false },
-  { label: "Invite, edit & remove users", admin: true, user: false },
-  { label: "See every store & channel", admin: true, user: false },
+  "View brand overview & analytics",
+  "Export revenue reports",
+  "Invite, edit & remove users",
+  "See every store & channel",
+  "Edit your profile & settings",
 ];
 
 function validate(v: FormValues): Errors {
@@ -162,7 +161,7 @@ function ProfileForm({ user }: { user: User }) {
 }
 
 export function ProfileView() {
-  const { user, isAdmin } = useAuth();
+  const { user } = useAuth();
   const [extras] = useLocalStorage<ProfileExtras>(`glowdesk:profile:${user?.id ?? "anon"}`, EMPTY_EXTRAS);
 
   return (
@@ -185,7 +184,7 @@ export function ProfileView() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-2xl text-plum-900">{user.name}</h3>
-                    <Badge tone={isAdmin ? "blush" : "plum"}>{isAdmin ? "Admin" : "Member"}</Badge>
+                    <Badge tone="blush">Admin</Badge>
                   </div>
                   <p className="mt-1 text-sm text-plum-500">
                     {user.title} · {user.email}
@@ -195,7 +194,7 @@ export function ProfileView() {
               </div>
               <dl className="grid grid-cols-1 border-t border-plum-100 sm:grid-cols-3">
                 {[
-                  { icon: Store, label: "Store", value: isAdmin ? "All stores" : memberStore.name },
+                  { icon: Store, label: "Store", value: "All stores" },
                   { icon: MapPin, label: "Location", value: extras.location || "Not set" },
                   { icon: Phone, label: "Phone", value: extras.phone || "Not set" },
                 ].map(({ icon: Icon, label, value }) => (
@@ -218,29 +217,16 @@ export function ProfileView() {
           {/* Access card */}
           <aside className="h-fit rounded-3xl border border-plum-100 bg-ivory p-5 shadow-soft sm:p-6 xl:sticky xl:top-28">
             <h3 className="text-base font-semibold text-plum-900">Your access</h3>
-            <p className="mt-1 text-sm text-plum-500">
-              You&apos;re signed in as {isAdmin ? "an admin" : "a member"}. {isAdmin ? "You have full access." : "Ask an admin to change your role."}
-            </p>
+            <p className="mt-1 text-sm text-plum-500">You&apos;re the workspace admin, with full access.</p>
             <ul className="mt-5 space-y-3">
-              {permissions.map((p) => {
-                const allowed = isAdmin ? p.admin : p.user;
-                return (
-                  <li key={p.label} className="flex items-start gap-3 text-sm">
-                    <span
-                      className={cn(
-                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
-                        allowed ? "bg-emerald-50 text-emerald-700" : "bg-plum-50 text-plum-400",
-                      )}
-                    >
-                      {allowed ? <Check className="size-3" strokeWidth={3} /> : <Lock className="size-3" />}
-                    </span>
-                    <span className={allowed ? "text-plum-800" : "text-plum-400"}>
-                      {p.label}
-                      <span className="sr-only">{allowed ? " (allowed)" : " (not available)"}</span>
-                    </span>
-                  </li>
-                );
-              })}
+              {permissions.map((label) => (
+                <li key={label} className="flex items-start gap-3 text-sm">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700">
+                    <Check className="size-3" strokeWidth={3} />
+                  </span>
+                  <span className="text-plum-800">{label}</span>
+                </li>
+              ))}
             </ul>
           </aside>
         </div>

@@ -1,13 +1,10 @@
 import { LayoutDashboard, Settings, UserRound, Users, type LucideIcon } from "lucide-react";
-import type { Role } from "@/lib/session";
 
 export type NavItem = {
   label: string;
   href: string;
   icon: LucideIcon;
   description: string;
-  /** Roles allowed to see the item. Omit for everyone. */
-  roles?: Role[];
 };
 
 export type NavSection = {
@@ -30,7 +27,6 @@ export const dashboardNav: NavSection[] = [
         href: "/dashboard/users",
         icon: Users,
         description: "Manage team members and customers",
-        roles: ["admin"],
       },
     ],
   },
@@ -53,14 +49,8 @@ export const dashboardNav: NavSection[] = [
   },
 ];
 
-export function navForRole(role: Role | undefined): NavSection[] {
-  return dashboardNav
-    .map((section) => ({
-      ...section,
-      items: section.items.filter((item) => !item.roles || (role !== undefined && item.roles.includes(role))),
-    }))
-    .filter((section) => section.items.length > 0);
-}
+/** Every page, flattened (used by quick search). */
+export const allNavItems = dashboardNav.flatMap((section) => section.items);
 
 export function isNavActive(pathname: string, href: string) {
   return href === "/dashboard" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);

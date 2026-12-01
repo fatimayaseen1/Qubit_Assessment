@@ -10,13 +10,13 @@ const statusStyles: Record<OrderStatus, { label: string; tone: BadgeTone }> = {
   refunded: { label: "Refunded", tone: "danger" },
 };
 
-export function RecentOrders({ orders, subtitle = "Latest purchases across your stores" }: { orders: Order[]; subtitle?: string }) {
+export function RecentOrders({ orders }: { orders: Order[] }) {
   return (
     <section className="rounded-3xl border border-plum-100 bg-ivory p-5 shadow-soft sm:p-6" aria-labelledby="orders-title">
       <h3 id="orders-title" className="text-base font-semibold text-plum-900">
         Recent orders
       </h3>
-      <p className="mt-1 text-sm text-plum-500">{subtitle}</p>
+      <p className="mt-1 text-sm text-plum-500">Latest purchases across your stores</p>
 
       <div className="-mx-5 mt-5 sm:-mx-6">
         <table className="w-full table-fixed text-sm">

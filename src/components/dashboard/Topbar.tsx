@@ -20,7 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { navForRole, titleForPath } from "@/config/dashboard";
+import { allNavItems, dashboardNav, titleForPath } from "@/config/dashboard";
 import { notifications, type Notification } from "@/data/notifications";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,6 @@ const dropdownMotion = {
 
 function QuickSearch() {
   const router = useRouter();
-  const { user } = useAuth();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
@@ -47,10 +46,9 @@ function QuickSearch() {
   useClickOutside(wrapperRef, close, open);
 
   const results = useMemo(() => {
-    const items = navForRole(user?.role).flatMap((s) => s.items);
     const q = query.trim().toLowerCase();
-    return q ? items.filter((i) => `${i.label} ${i.description}`.toLowerCase().includes(q)) : items;
-  }, [query, user?.role]);
+    return q ? allNavItems.filter((i) => `${i.label} ${i.description}`.toLowerCase().includes(q)) : allNavItems;
+  }, [query]);
 
   // ⌘K / Ctrl+K focuses the search.
   useEffect(() => {
@@ -246,7 +244,7 @@ function NotificationsMenu() {
 /* ───────────── User menu ───────────── */
 
 function UserMenu() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -254,7 +252,7 @@ function UserMenu() {
 
   if (!user) return <span className="size-10 animate-pulse rounded-full bg-plum-100" />;
 
-  const links = navForRole(user.role).find((s) => s.title === "Account")?.items ?? [];
+  const links = dashboardNav.find((s) => s.title === "Account")?.items ?? [];
 
   return (
     <div ref={ref} className="relative">
@@ -268,7 +266,7 @@ function UserMenu() {
         <Avatar name={user.name} size="sm" />
         <span className="hidden text-left sm:block">
           <span className="block text-sm leading-tight font-medium text-plum-900">{user.name.split(" ")[0]}</span>
-          <span className="block text-[11px] leading-tight text-plum-400">{isAdmin ? "Admin" : "Member"}</span>
+          <span className="block text-[11px] leading-tight text-plum-400">Admin</span>
         </span>
         <ChevronDown
           className={cn("hidden size-4 text-plum-400 transition-transform sm:block", open && "rotate-180")}
@@ -289,9 +287,7 @@ function UserMenu() {
               </div>
             </div>
             <div className="px-3 pb-3">
-              <Badge tone={isAdmin ? "blush" : "plum"}>
-                {isAdmin ? "Admin" : "Member"} · {user.title}
-              </Badge>
+              <Badge tone="blush">Admin · {user.title}</Badge>
             </div>
             <div className="border-t border-plum-100 py-1.5">
               {links.map((item) => {

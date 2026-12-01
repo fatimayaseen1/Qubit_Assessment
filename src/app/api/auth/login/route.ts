@@ -15,7 +15,7 @@ function fail(error: string, status = 401) {
   return NextResponse.json({ error }, { status });
 }
 
-/** POST /api/auth/login — checks email + password against the accounts in .env. */
+/** POST /api/auth/login — checks email + password against the admin account in .env. */
 export async function POST(request: NextRequest) {
   let body: LoginBody;
   try {
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 
   const accounts = getAccounts();
   if (accounts.length === 0) {
-    return fail("No accounts are configured. Add ADMIN_* / USER_* values to .env.", 500);
+    return fail("No account is configured. Add ADMIN_EMAIL and ADMIN_PASSWORD to .env.", 500);
   }
 
   const email = body.email?.trim().toLowerCase() ?? "";
