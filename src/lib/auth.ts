@@ -34,10 +34,6 @@ export function login(email: string, password: string) {
   return request("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
 }
 
-export function demoLogin(role: Role) {
-  return request("/api/auth/login", { method: "POST", body: JSON.stringify({ demo: role }) });
-}
-
 export function fetchSession() {
   return request("/api/auth/session");
 }

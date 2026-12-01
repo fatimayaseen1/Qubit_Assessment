@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { getAccounts, isDemoLoginEnabled, type Account } from "@/lib/server/env";
+import { getAccounts } from "@/lib/server/env";
 import { respondWithSession } from "@/lib/server/session-cookie";
 
-type LoginBody = { email?: string; password?: string; demo?: "admin" | "user" };
+type LoginBody = { email?: string; password?: string };
 
 function safeEqual(a: string, b: string) {
   const left = Buffer.from(a);
@@ -15,7 +15,7 @@ function fail(error: string, status = 401) {
   return NextResponse.json({ error }, { status });
 }
 
-/** POST /api/auth/login — email + password, or `{ demo: role }` when DEMO_LOGIN=true. */
+/** POST /api/auth/login — checks email + password against the accounts in .env. */
 export async function POST(request: NextRequest) {
   let body: LoginBody;
   try {
@@ -29,17 +29,10 @@ export async function POST(request: NextRequest) {
     return fail("No accounts are configured. Add ADMIN_* / USER_* values to .env.", 500);
   }
 
-  let account: Account | undefined;
-
-  if (body.demo) {
-    if (!isDemoLoginEnabled()) return fail("Demo login is disabled.", 403);
-    account = accounts.find((a) => a.role === body.demo);
-  } else {
-    const email = body.email?.trim().toLowerCase() ?? "";
-    const password = body.password ?? "";
-    const match = accounts.find((a) => a.email === email);
-    if (match && safeEqual(match.password, password)) account = match;
-  }
+  const email = body.email?.trim().toLowerCase() ?? "";
+  const password = body.password ?? "";
+  const match = accounts.find((a) => a.email === email);
+  const account = match && safeEqual(match.password, password) ? match : undefined;
 
   if (!account) return fail("That email and password don't match.");
 

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Sparkles, Star } from "lucide-react";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { Logo } from "@/components/ui";
-import { isDemoLoginEnabled } from "@/lib/server/env";
 
 export const metadata: Metadata = {
   title: "Log in",
@@ -65,7 +64,7 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute top-0 right-0 h-72 w-72 rounded-full bg-blush-200/50 blur-3xl" />
         <div className="relative w-full max-w-md">
           <Logo className="mb-10 lg:hidden" />
-          <LoginForm demoEnabled={isDemoLoginEnabled()} />
+          <LoginForm />
         </div>
       </section>
     </main>

@@ -1,22 +1,15 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, ArrowLeft, ArrowRight, Crown, Eye, EyeOff, Loader2, Lock, Mail, UserRound } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
-import { demoLogin, login, type AuthResult } from "@/lib/auth";
-import type { Role } from "@/lib/session";
-import { cn } from "@/lib/utils";
+import { login } from "@/lib/auth";
 
 type FieldErrors = { email?: string; password?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const demoOptions: { role: Role; label: string; title: string; access: string }[] = [
-  { role: "admin", label: "Admin", title: "Brand Owner", access: "Full access" },
-  { role: "user", label: "Member", title: "Store Manager", access: "Limited access" },
-];
 
 /** Only allow redirects back into the dashboard. */
 function getRedirectTarget() {
@@ -32,23 +25,21 @@ function validate(email: string, password: string): FieldErrors {
   return errors;
 }
 
-export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
+export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
-  const [loadingAs, setLoadingAs] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const loading = loadingAs !== null;
-
-  async function finish(source: string, attempt: () => Promise<AuthResult>) {
+  async function signIn() {
     setFormError("");
-    setLoadingAs(source);
-    const result = await attempt();
+    setLoading(true);
+    const result = await login(email, password);
     if (!result.ok) {
       setFormError(result.error);
-      setLoadingAs(null);
+      setLoading(false);
       return;
     }
     // Full navigation: the server sees the new cookie, and the dashboard opens at the top.
@@ -60,12 +51,7 @@ export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
     const errors = validate(email, password);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    void finish("form", () => login(email, password));
-  }
-
-  function signInAs(role: Role) {
-    setFieldErrors({});
-    void finish(role, () => demoLogin(role));
+    void signIn();
   }
 
   return (
@@ -143,7 +129,7 @@ export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
         </div>
 
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
-          {loadingAs === "form" ? (
+          {loading ? (
             <>
               <Loader2 className="size-4 animate-spin" /> Signing in…
             </>
@@ -155,55 +141,6 @@ export function LoginForm({ demoEnabled }: { demoEnabled: boolean }) {
         </Button>
       </form>
 
-      {demoEnabled && (
-        <div className="mt-10">
-          <div className="flex items-center gap-3 text-xs font-medium tracking-wider text-plum-400 uppercase">
-            <span className="h-px flex-1 bg-plum-100" />
-            One-click demo
-            <span className="h-px flex-1 bg-plum-100" />
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {demoOptions.map((option) => {
-              const isAdmin = option.role === "admin";
-              const Icon = isAdmin ? Crown : UserRound;
-              return (
-                <button
-                  key={option.role}
-                  type="button"
-                  onClick={() => signInAs(option.role)}
-                  disabled={loading}
-                  className={cn(
-                    "group flex cursor-pointer flex-col justify-start rounded-2xl border bg-ivory p-4 text-left transition-all duration-300",
-                    "hover:-translate-y-0.5 hover:shadow-card disabled:pointer-events-none disabled:opacity-60",
-                    isAdmin ? "border-blush-200 hover:border-blush-300" : "border-plum-100 hover:border-plum-300",
-                  )}
-                >
-                  <div className="flex w-full items-center justify-between">
-                    <span
-                      className={cn(
-                        "grid size-9 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110",
-                        isAdmin ? "bg-blush-100 text-blush-600" : "bg-plum-100 text-plum-600",
-                      )}
-                    >
-                      {loadingAs === option.role ? (
-                        <Loader2 className="size-4 animate-spin" />
-                      ) : (
-                        <Icon className="size-4" />
-                      )}
-                    </span>
-                    <ArrowRight className="size-4 text-plum-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-plum-600" />
-                  </div>
-                  <p className="mt-3 text-sm font-semibold text-plum-900">Continue as {option.label}</p>
-                  <p className="text-xs text-plum-500">
-                    {option.title} · {option.access}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

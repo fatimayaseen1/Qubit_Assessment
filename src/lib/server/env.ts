@@ -50,8 +50,3 @@ export function getAccounts(): Account[] {
   }
   return accounts;
 }
-
-/** One-click demo login buttons on /login (true only when DEMO_LOGIN=true). */
-export function isDemoLoginEnabled() {
-  return process.env.DEMO_LOGIN === "true";
-}

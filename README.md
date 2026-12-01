@@ -10,7 +10,7 @@ This repository contains both parts of the technical assessment in a single Next
 | **2 · Admin dashboard** | `/dashboard` | The product itself, behind a role-based login |
 
 🔗 **Live demo:** _add your Vercel URL here_
-🔑 **Try it:** open `/login` and click **Continue as Admin** or **Continue as Member**. No password needed.
+🔑 **Try it:** open `/login` and sign in with the admin or member credentials shared with this submission.
 
 ---
 
@@ -100,7 +100,6 @@ All values are read **on the server only**. None use the `NEXT_PUBLIC_` prefix, 
 | `USER_NAME` | | Display name for the member account |
 | `USER_EMAIL` | ✅ | Member sign-in email |
 | `USER_PASSWORD` | ✅ | Member password |
-| `DEMO_LOGIN` | | `true` shows one-click "Continue as Admin / Member" buttons on `/login` |
 
 > Restart `npm run dev` after editing `.env`. On Vercel, add the same keys under **Settings → Environment Variables**, then redeploy.
 
