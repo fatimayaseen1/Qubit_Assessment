@@ -104,13 +104,13 @@ export function OverviewView() {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
           <StatCard key={stat.key} stat={stat} periodLabel={periodWord} />
         ))}
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
           <RevenueChart
             data={series}
@@ -126,7 +126,7 @@ export function OverviewView() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
           <RecentOrders
             orders={isAdmin ? recentOrders : recentOrders.filter((o) => o.city === "Paris" || o.city === "London")}
